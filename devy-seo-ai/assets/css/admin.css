@@ -1,0 +1,200 @@
+/* Devy SEO AI Admin Styles */
+.devy-seo-ai-meta-box {
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.devy-seo-ai-content-analysis {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.devy-seo-ai-content-preview {
+    background: #fff;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.devy-seo-ai-options {
+    margin: 20px 0;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+}
+
+.devy-seo-ai-options h4 {
+    margin: 0 0 15px 0;
+    color: #212529;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.devy-seo-ai-options label {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.devy-seo-ai-options label:hover {
+    background: #e9ecef;
+}
+
+.devy-seo-ai-options input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+#devy-seo-ai-generate {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#devy-seo-ai-generate:hover {
+    background: #0b5ed7;
+}
+
+#devy-seo-ai-generate:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+#devy-seo-ai-spinner {
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.devy-seo-ai-suggestions {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.devy-seo-ai-suggestions h3 {
+    margin: 0 0 15px 0;
+    color: #212529;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.devy-seo-ai-suggestions .description {
+    margin: 0 0 20px 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.devy-seo-ai-field {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+}
+
+.devy-seo-ai-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #212529;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.devy-seo-ai-field input[type="text"],
+.devy-seo-ai-field textarea,
+.devy-seo-ai-field select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    transition: border-color 0.15s ease-in-out;
+}
+
+.devy-seo-ai-field input[type="text"]:focus,
+.devy-seo-ai-field textarea:focus,
+.devy-seo-ai-field select:focus {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.devy-seo-ai-field .description {
+    margin-top: 8px;
+    color: #6c757d;
+    font-size: 12px;
+    font-style: italic;
+}
+
+#devy-seo-ai-error {
+    margin: 15px 0;
+    padding: 12px;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    color: #721c24;
+    font-size: 14px;
+}
+
+/* Success message */
+.devy-seo-ai-success {
+    margin: 15px 0;
+    padding: 12px;
+    background: #d1e7dd;
+    border: 1px solid #badbcc;
+    border-radius: 6px;
+    color: #0f5132;
+    font-size: 14px;
+}
+
+/* Loading animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#devy-seo-ai-spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+    .devy-seo-ai-meta-box {
+        padding: 15px;
+    }
+    
+    .devy-seo-ai-field {
+        margin: 15px 0;
+        padding: 12px;
+    }
+    
+    .devy-seo-ai-options label {
+        padding: 6px 10px;
+    }
+} 
