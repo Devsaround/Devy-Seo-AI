@@ -61,7 +61,7 @@ function devy_alt_text_page() {
                 <thead><tr><th><?php esc_html_e( 'Image', 'devy-alt-text' ); ?></th><th><?php esc_html_e( 'Alt text', 'devy-alt-text' ); ?></th></tr></thead>
                 <tbody>
                 <?php foreach ( $images as $image ) :
-                    $src    = wp_get_attachment_image_url( $image->ID, 'medium' );
+                    $src    = wp_get_attachment_image_url( $image->ID, 'large' ); // the model reads 768 px; 'medium' (300 px) loses detail
                     $parent = $image->post_parent ? get_the_title( $image->post_parent ) : '';
                     ?>
                     <tr data-id="<?php echo esc_attr( $image->ID ); ?>" data-url="<?php echo esc_url( $src ); ?>" data-title="<?php echo esc_attr( $parent ); ?>">
