@@ -1,0 +1,13 @@
+{
+  "name": "devy-alt-text",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "esbuild build/entry.mjs --bundle --format=esm --platform=browser --minify --outfile=assets/vendor/transformers.bundle.mjs && cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.mjs node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.wasm assets/vendor/",
+    "test": "node --test assets/*.test.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "esbuild": "^0.25.0"
+  }
+}
