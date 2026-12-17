@@ -19,7 +19,7 @@ $meta_description = get_post_meta($post->ID, '_devy_seo_meta_description', true)
 $tags = get_post_meta($post->ID, '_devy_seo_tags', true);
 
 // Get site info
-$site_url = parse_url(get_site_url(), PHP_URL_HOST);
+$site_url = wp_parse_url(get_site_url(), PHP_URL_HOST);
 $current_url = str_replace($site_url, '', get_permalink($post->ID));
 ?>
 
@@ -332,7 +332,7 @@ jQuery(document).ready(function($) {
                 action: 'devy_seo_ai_generate',
                 nonce: $('#devy_seo_ai_nonce').val(),
                 field: field,
-                post_id: <?php echo $post->ID; ?>
+                post_id: <?php echo (int) $post->ID; ?>
             },
             success: function(response) {
                 if (response.success) {
