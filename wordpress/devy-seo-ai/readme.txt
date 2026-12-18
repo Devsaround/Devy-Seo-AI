@@ -1,9 +1,9 @@
 === Devy SEO AI ===
-Contributors: devyai
-Tags: seo, ai, optimization, meta, schema, faq
+Contributors: devsaround
+Tags: seo, ai, meta description, schema, faq
 Requires at least: 5.0
-Tested up to: 6.4
-Stable tag: 2.3.4
+Tested up to: 7.2
+Stable tag: 2.3.6
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,6 +12,13 @@ AI-powered SEO optimization for WordPress content.
 == Description ==
 
 Devy SEO AI is a powerful WordPress plugin that uses artificial intelligence to optimize your content for search engines. It generates meta titles, descriptions, FAQs, and schema markup to improve your content's visibility and ranking.
+
+== External services ==
+
+This plugin sends content to OpenRouter (https://openrouter.ai) to generate SEO text. It only does so when you click a generate button in the editor, or when you save and test your API key in Settings > Devy SEO AI. Each request sends the post title and content you are working on, plus your OpenRouter API key and your site URL. Nothing is sent in the background or from the public site.
+
+OpenRouter terms: https://openrouter.ai/terms
+OpenRouter privacy policy: https://openrouter.ai/privacy
 
 == Installation ==
 
@@ -35,6 +42,10 @@ The plugin works with posts and pages by default. It can generate different type
 Yes, all suggestions are fully editable. You can modify any generated content before saving.
 
 == Changelog ==
+
+= 2.3.6 =
+* Security: post meta now saves only from the plugin's own form (nonce check).
+* Escaped output, sanitised the API key setting, wordpress.org readme.
 
 = 2.3.4 =
 * Added individual options for AI content generation

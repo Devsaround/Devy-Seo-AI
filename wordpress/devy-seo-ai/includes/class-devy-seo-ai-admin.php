@@ -46,7 +46,7 @@ class Devy_SEO_AI_Admin {
      * Register settings
      */
     public function register_settings() {
-        register_setting('devy_seo_ai_settings', 'devy_seo_ai_openrouter_api_key');
+        register_setting('devy_seo_ai_settings', 'devy_seo_ai_openrouter_api_key', array('sanitize_callback' => 'sanitize_text_field'));
         
         add_settings_section(
             'devy_seo_ai_main_section',
@@ -105,7 +105,7 @@ class Devy_SEO_AI_Admin {
                     type: 'POST',
                     data: {
                         action: 'devy_seo_ai_validate_api_key',
-                        nonce: '<?php echo wp_create_nonce('devy_seo_ai_validate_api_key'); ?>'
+                        nonce: '<?php echo esc_js(wp_create_nonce('devy_seo_ai_validate_api_key')); ?>'
                     },
                     success: function(response) {
                         if (response.success) {
@@ -201,7 +201,7 @@ class Devy_SEO_AI_Admin {
         }
 
         // Verify that the nonce is valid
-        if (!wp_verify_nonce($_POST['devy_seo_ai_meta_box_nonce'], 'devy_seo_ai_meta_box')) {
+        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['devy_seo_ai_meta_box_nonce'])), 'devy_seo_ai_meta_box')) {
             return;
         }
 
@@ -228,7 +228,7 @@ class Devy_SEO_AI_Admin {
 
         foreach ($fields as $field) {
             if (isset($_POST[$field])) {
-                update_post_meta($post_id, $field, sanitize_text_field($_POST[$field]));
+                update_post_meta($post_id, $field, sanitize_text_field(wp_unslash($_POST[$field])));
             }
         }
     }
@@ -309,7 +309,7 @@ class Devy_SEO_AI_Admin {
             wp_send_json_error(array('message' => 'You do not have permission to perform this action.'));
         }
 
-        $field = isset($_POST['field']) ? sanitize_text_field($_POST['field']) : '';
+        $field = isset($_POST['field']) ? sanitize_text_field(wp_unslash($_POST['field'])) : '';
         $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
 
         if (empty($field)) {
@@ -514,7 +514,7 @@ class Devy_SEO_AI_Admin {
      */
     private function calculate_readability_score($content) {
         // Remove HTML tags
-        $content = strip_tags($content);
+        $content = wp_strip_all_tags($content);
         
         // Count sentences
         $sentences = preg_split('/[.!?]+/', $content);

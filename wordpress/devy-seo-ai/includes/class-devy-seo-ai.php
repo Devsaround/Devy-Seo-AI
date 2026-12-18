@@ -55,21 +55,23 @@ class Devy_SEO_AI {
      * Save post meta
      */
     public function save_post_meta($post_id) {
+        // The meta box template prints this nonce; without it the request is not from our form.
+        if (!isset($_POST['devy_seo_ai_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['devy_seo_ai_nonce'])), 'devy_seo_ai_nonce')) return;
         if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
         if (!current_user_can('edit_post', $post_id)) return;
         
         // Save meta data
         if (isset($_POST['devy_seo_ai_meta_title'])) {
-            update_post_meta($post_id, '_devy_seo_ai_meta_title', sanitize_text_field($_POST['devy_seo_ai_meta_title']));
+            update_post_meta($post_id, '_devy_seo_ai_meta_title', sanitize_text_field(wp_unslash($_POST['devy_seo_ai_meta_title'])));
         }
         if (isset($_POST['devy_seo_ai_meta_description'])) {
-            update_post_meta($post_id, '_devy_seo_ai_meta_description', sanitize_textarea_field($_POST['devy_seo_ai_meta_description']));
+            update_post_meta($post_id, '_devy_seo_ai_meta_description', sanitize_textarea_field(wp_unslash($_POST['devy_seo_ai_meta_description'])));
         }
         if (isset($_POST['devy_seo_ai_faqs'])) {
-            update_post_meta($post_id, '_devy_seo_ai_faqs', sanitize_textarea_field($_POST['devy_seo_ai_faqs']));
+            update_post_meta($post_id, '_devy_seo_ai_faqs', sanitize_textarea_field(wp_unslash($_POST['devy_seo_ai_faqs'])));
         }
         if (isset($_POST['devy_seo_ai_schema_type'])) {
-            update_post_meta($post_id, '_devy_seo_ai_schema_type', sanitize_text_field($_POST['devy_seo_ai_schema_type']));
+            update_post_meta($post_id, '_devy_seo_ai_schema_type', sanitize_text_field(wp_unslash($_POST['devy_seo_ai_schema_type'])));
         }
     }
 

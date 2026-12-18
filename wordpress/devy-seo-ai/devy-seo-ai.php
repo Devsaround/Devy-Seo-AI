@@ -1,13 +1,12 @@
 <?php
 /**
  * Plugin Name: Devy SEO AI
- * Plugin URI: https://devyseoai.com
+ * Plugin URI: https://github.com/Devsaround/Devy-Seo-AI
  * Description: AI-powered SEO content generation and optimization for WordPress.
- * Version: 2.3.5
- * Author: Devy SEO AI
- * Author URI: https://devyseoai.com
+ * Version: 2.3.6
+ * Author: DevsAround
+ * Author URI: https://devsaround.com
  * Text Domain: devy-seo-ai
- * Domain Path: /languages
  * License: GPL v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  */
@@ -18,7 +17,7 @@ if (!defined('WPINC')) {
 }
 
 // Define plugin constants
-define('DEVY_SEO_AI_VERSION', '2.3.5');
+define('DEVY_SEO_AI_VERSION', '2.3.6');
 define('DEVY_SEO_AI_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('DEVY_SEO_AI_PLUGIN_URL', plugin_dir_url(__FILE__));
 
